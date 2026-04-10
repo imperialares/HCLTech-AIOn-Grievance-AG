@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AIOn: Enterprise Grievance Redressal System
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+Welcome to the **AIOn Grievance Redressal System**, designed for HCLTech's AI Lifecycle Management division. This platform is a fully-fledged, scalable, and automated issue resolution framework engineered to handle friction points for both enterprise clients and individual users seamlessly.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The core defining feature of this project is its **Mock AI Automation Engine** which intelligently categorizes, scores urgency, and auto-resolves tickets dynamically. 
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Key Features
+- **AI-Driven Routing**: Simulates an NLP Engine that assigns severity (P0-P3 SLAs) and categorizes grievances based on contextual text analysis (e.g., Ethical, Technical, Billing).
+- **Enterprise Dashboard**: A real-time data grid showing crucial SLA metrics and tickets, mimicking what a live organization's support compliance team would utilize.
+- **Compliance Audit Ledger**: An immutable view of all AI-Ethics and P0 issues for complete regulatory oversight.
+- **Micro-Animations & Premium UX**: Constructed with raw Vanilla CSS utilizing deep glassmorphism and modern HCLTech-themed design principles.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Prerequisites:** Node.js 18+ and npm.
 
-## Learn More
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/imperialares/HCLTech-AIOn-Grievance-AG.git
+   cd HCLTech-AIOn-Grievance-AG
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Run the local development server:**
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Open your browser:** Navigate to [http://localhost:3000](http://localhost:3000)
 
-## Deploy on Vercel
+## Tech Stack
+- **Frontend Framework:** Next.js (App Router)
+- **Styling:** Premium Vanilla CSS / CSS Modules
+- **Backend Infrastructure:** Next.js API Routes (Serverless)
+- **Database Simulation:** Persistent local JSON storage (`src/data/grievances.json`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Workflow Demonstration
+To see the AI orchestration in action:
+1. Navigate to `+ New Grievance` via the sidebar.
+2. Under description, input a phrase like:
+   - *"The model is giving biased and racist predictions"* (Triggers Ethical protocol)
+   - *"The system keeps experiencing 500 errors and outages"* (Triggers Technical P0 SLA)
+3. Submit and observe the Dashboard seamlessly pick up the newly generated ticket with AI reasoning applied!
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Created as part of an HCLTech Internship Showcase.*
