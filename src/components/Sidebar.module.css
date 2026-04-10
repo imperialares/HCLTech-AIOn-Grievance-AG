@@ -1,0 +1,64 @@
+.sidebar {
+  width: 260px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logoDot {
+  width: 12px;
+  height: 12px;
+  background: var(--brand-secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--brand-secondary);
+}
+.orgName {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  margin-top: 2rem;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.navItem {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+.navItem:hover {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  transform: translateX(4px);
+}
+.active {
+  background: linear-gradient(90deg, rgba(0, 92, 230, 0.15) 0%, transparent 100%);
+  color: var(--brand-secondary);
+  border-left: 3px solid var(--brand-secondary);
+}
+.bottomNav {
+  margin-top: auto;
+}

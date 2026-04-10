@@ -1,0 +1,41 @@
+[
+  {
+    "id": "GRV-1001",
+    "userId": "enterprise-usr-12",
+    "category": "Technical",
+    "urgencyScore": 0.9,
+    "status": "Escalated",
+    "assignedTo": "L3 Support",
+    "createdAt": "2026-04-07T12:14:50.350Z",
+    "description": "Model API is returning 500 errors consistently in production.",
+    "aiAssisted": true,
+    "aiResolution": "High latency detected. Root cause: AWS US-East outage. Flipped traffic to US-West based on runbook.",
+    "slaPolicy": "Critical (P0)"
+  },
+  {
+    "id": "GRV-1002",
+    "userId": "dev-sam",
+    "category": "Ethical",
+    "urgencyScore": 0.8,
+    "status": "Resolved",
+    "assignedTo": "AI Automaton",
+    "createdAt": "2026-04-07T13:14:50.351Z",
+    "description": "The CV screening model seems to be deprioritizing resumes with gaps in employment.",
+    "aiAssisted": true,
+    "aiResolution": "Confidence 92%. Bias detected in employment_gap feature weighting. Automatic rollback to previous model version v2.1.0 initiated. Forwarding to Compliance Officer.",
+    "slaPolicy": "High (P1)"
+  },
+  {
+    "id": "GRV-1003",
+    "userId": "manager-jane",
+    "category": "Billing",
+    "urgencyScore": 0.4,
+    "status": "Resolved",
+    "assignedTo": "AI Automaton",
+    "createdAt": "2026-04-06T13:14:50.351Z",
+    "description": "I was overcharged for the API inference calls last week by about $20.",
+    "aiAssisted": true,
+    "aiResolution": "Verified discrepancy using stripe logs. Processed automated refund of $20.00 to original payment method.",
+    "slaPolicy": "Medium (P2)"
+  }
+]
