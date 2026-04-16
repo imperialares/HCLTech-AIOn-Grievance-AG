@@ -9,6 +9,7 @@ export default function Sidebar() {
   const navItems = [
     { name: 'Dashboard', path: '/' },
     { name: 'Active Tickets', path: '/tickets' },
+    { name: 'Manual Review', path: '/manual-review' },
     { name: 'Compliance Audit', path: '/audit' },
   ];
 

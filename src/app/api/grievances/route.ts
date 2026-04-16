@@ -13,6 +13,7 @@ export interface Grievance {
   description: string;
   aiAssisted: boolean;
   aiResolution?: string;
+  agentResolution?: string;
   slaPolicy: string;
 }
 
@@ -98,26 +99,29 @@ export async function POST(req: Request) {
     const text = description.toLowerCase();
     
     if (text.includes('down') || text.includes('500') || text.includes('crash') || text.includes('outage')) {
+      const ticketId = Math.floor(Math.random() * 1000) + 100;
       category = "Technical";
       urgencyScore = 0.95;
       slaPolicy = "Critical (P0)";
       status = "Escalated";
       assignedTo = "L2 Engineering";
-      aiResolution = "Critical alert logged. AI correlated timestamp with memory leak in orchestrator pod. Generated Jira Ticket #EN-402.";
+      aiResolution = `Critical alert logged. AI correlated timestamp with memory leak in orchestrator pod. Generated Jira Ticket #EN-${ticketId}.`;
     } else if (text.includes('bias') || text.includes('fairness') || text.includes('ethical') || text.includes('racist')) {
+      const rollbackVersion = `v2.${Math.floor(Math.random() * 5)}.${Math.floor(Math.random() * 10)}`;
       category = "Ethical";
       urgencyScore = 0.85;
       slaPolicy = "High (P1)";
       status = "Resolved";
       assignedTo = "AI Automaton";
-      aiResolution = "Model audit triggered. AI reverted weights to neutral baseline. Human auditor flagged.";
+      aiResolution = `Model audit triggered. AI reverted weights to neutral baseline (${rollbackVersion}). Human auditor flagged.`;
     } else if (text.includes('billing') || text.includes('charge') || text.includes('money')) {
+      const amount = (Math.random() * 50 + 10).toFixed(2);
       category = "Billing";
       urgencyScore = 0.5;
       slaPolicy = "Medium (P2)";
       status = "Resolved";
       assignedTo = "AI Automaton";
-      aiResolution = "Calculated API discrepancy. Automated credit applied to account. No human intervention needed.";
+      aiResolution = `Calculated API discrepancy. Automated credit of $${amount} applied to account. No human intervention needed.`;
     } else {
       category = "Support";
       status = "Open";
@@ -150,5 +154,28 @@ export async function POST(req: Request) {
     return NextResponse.json(newGrievance, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: "Failed to process grievance" }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const db = await getDB();
+    const body = await req.json();
+    const { id, response } = body;
+
+    const ticketIndex = db.findIndex(t => t.id === id);
+    if (ticketIndex === -1) {
+      return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
+    }
+
+    db[ticketIndex].status = "Resolved";
+    db[ticketIndex].agentResolution = response;
+    db[ticketIndex].assignedTo = "Alex Intern (Human)";
+
+    await fs.writeFile(dataFilePath, JSON.stringify(db, null, 2), 'utf8');
+
+    return NextResponse.json(db[ticketIndex], { status: 200 });
+  } catch (error) {
+    return NextResponse.json({ error: "Failed to update grievance" }, { status: 500 });
   }
 }

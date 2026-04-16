@@ -1,9 +1,7 @@
 .header {
   height: 72px;
-  background: rgba(17, 24, 39, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -11,53 +9,90 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  color: var(--text-on-light);
+}
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+.hclLogo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.5px;
+}
+.hclBlue {
+  color: var(--brand-primary);
+}
+.hclNavy {
+  color: #011E41;
+}
+.supercharging {
+  font-size: 0.9rem;
+  color: var(--brand-secondary);
+  font-weight: 600;
+  line-height: 1.1;
+  border-left: 1px solid rgba(0,0,0,0.1);
+  padding-left: 0.75rem;
+  letter-spacing: 0px;
 }
 .searchBar {
   display: flex;
   align-items: center;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-md);
-  padding: 0.5rem 1rem;
-  width: 300px;
+  padding: 0.65rem 1.25rem;
+  width: 380px;
+  transition: all 0.2s;
+}
+.searchBar:focus-within {
+  background: white;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px rgba(0, 86, 214, 0.1);
 }
 .searchInput {
   background: transparent;
   border: none;
-  color: var(--text-primary);
+  color: var(--text-on-light);
   width: 100%;
   outline: none;
+  font-size: 1.15rem;
 }
 .searchInput::placeholder {
-  color: var(--text-tertiary);
+  color: #6b7280;
 }
 .userSection {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
+}
+.roleBadge {
+  background: rgba(0, 86, 214, 0.1);
+  color: var(--brand-primary);
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 86, 214, 0.15);
 }
 .userInfo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-}
-.roleBadge {
-  background: rgba(0, 195, 255, 0.1);
-  color: var(--brand-secondary);
-  padding: 0.2rem 0.6rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border: 1px solid rgba(0, 195, 255, 0.2);
+  gap: 1rem;
 }
 .avatar {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  background: var(--brand-primary);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 1.1rem;
   font-weight: 600;
   color: white;
   box-shadow: var(--shadow-sm);

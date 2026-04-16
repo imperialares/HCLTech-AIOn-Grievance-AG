@@ -1,51 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* HCLTech / AIOn Brand Colors */
-  --brand-primary: #005ce6;
-  --brand-primary-hover: #0047b3;
-  --brand-secondary: #00c3ff;
+  /* HCLTech Brand & Platform Neon Colors */
+  --brand-primary: #0056D6;      /* HCLTech Navy Blue */
+  --brand-secondary: #00D2FF;    /* Neon Cyan */
+  --brand-tertiary: #B44FFF;     /* Neon Purple */
+  --brand-quaternary: #FF4B00;   /* Neon Orange (accent) */
   
-  /* Background Colors (Premium Dark Mode) */
-  --bg-app: #030712;
-  --bg-surface: #111827;
-  --bg-surface-elevated: #1f2937;
-  --bg-surface-hover: #374151;
+  /* Backgrounds: Dark Neon Theme for Dashboard */
+  --bg-app: #030409;
+  --bg-surface: #0a0c10;
+  --bg-surface-elevated: #11141c;
+  --bg-surface-hover: #1e2433;
   
+  /* Light Theme Specifics (for headers/cards) */
+  --bg-light: #F7F7FA;
+  --text-on-light: #181A22;
+  --border-light: rgba(0, 0, 0, 0.08);
+
   /* Text Colors */
   --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --text-tertiary: #6b7280;
+  --text-secondary: #caced5;
+  --text-tertiary: #8b92a5;
   
   /* Status Colors */
-  --status-critical-bg: rgba(239, 68, 68, 0.1);
+  --status-critical-bg: rgba(239, 68, 68, 0.15);
   --status-critical-text: #f87171;
-  --status-critical-border: rgba(239, 68, 68, 0.2);
+  --status-critical-border: rgba(239, 68, 68, 0.3);
   
-  --status-high-bg: rgba(245, 158, 11, 0.1);
+  --status-high-bg: rgba(245, 158, 11, 0.15);
   --status-high-text: #fbbf24;
-  --status-high-border: rgba(245, 158, 11, 0.2);
+  --status-high-border: rgba(245, 158, 11, 0.3);
   
-  --status-medium-bg: rgba(59, 130, 246, 0.1);
-  --status-medium-text: #60a5fa;
-  --status-medium-border: rgba(59, 130, 246, 0.2);
+  --status-medium-bg: rgba(0, 210, 255, 0.15);
+  --status-medium-text: #00d2ff;
+  --status-medium-border: rgba(0, 210, 255, 0.3);
   
-  --status-low-bg: rgba(16, 185, 129, 0.1);
+  --status-low-bg: rgba(16, 185, 129, 0.15);
   --status-low-text: #34d399;
-  --status-low-border: rgba(16, 185, 129, 0.2);
+  --status-low-border: rgba(16, 185, 129, 0.3);
   
   /* Borders and UI */
-  --border-color: rgba(255, 255, 255, 0.1);
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.5);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --neon-glow: 0 0 15px rgba(0, 210, 255, 0.3);
+  --neon-glow-purple: 0 0 15px rgba(180, 79, 255, 0.3);
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.5);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.7);
   
   /* Aesthetics */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --glass-bg: rgba(17, 24, 39, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.05);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --glass-bg: rgba(10, 12, 16, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.04);
 }
 
 * {
@@ -56,11 +64,36 @@
 
 html, body {
   height: 100%;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', sans-serif;
   background-color: var(--bg-app);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Add a subtle background neon glow to the entire app */
+body::before {
+  content: "";
+  position: fixed;
+  top: -20vh;
+  left: -20vw;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle, rgba(180, 79, 255, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -20vh;
+  right: -20vw;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
 }
 
 a {
@@ -82,26 +115,47 @@ input, textarea, select {
 }
 
 input:focus, textarea:focus, select:focus {
-  outline: flex;
+  outline: none;
 }
 
 /* Utilities */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Minimal top glow for glass panels to simulate neon lighting */
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+  background: linear-gradient(90deg, var(--brand-secondary), var(--brand-tertiary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
-/* Custom Scrollbar for rich UI */
+.gradient-text-alt {
+  background: linear-gradient(90deg, var(--brand-tertiary), var(--brand-quaternary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
