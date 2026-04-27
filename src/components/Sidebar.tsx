@@ -1,13 +1,14 @@
 "use client";
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 import styles from './Sidebar.module.css';
 
 export default function Sidebar() {
   const pathname = usePathname();
-
   const navItems = [
     { name: 'Dashboard', path: '/' },
+    { name: 'Analytics Insights', path: '/analytics' },
     { name: 'Active Tickets', path: '/tickets' },
     { name: 'Manual Review', path: '/manual-review' },
     { name: 'Compliance Audit', path: '/audit' },
@@ -38,8 +39,12 @@ export default function Sidebar() {
 
       <div className={styles.orgName}>Workspace</div>
       <div className={styles.nav}>
-        <div className={styles.navItem}>HCLTech Enterprise</div>
-        <div className={styles.navItem}>SLA Policies</div>
+        <Link href="/enterprise" className={`${styles.navItem} ${pathname === '/enterprise' ? styles.active : ''}`}>
+          HCLTech Enterprise
+        </Link>
+        <Link href="/sla" className={`${styles.navItem} ${pathname === '/sla' ? styles.active : ''}`}>
+          SLA Policies
+        </Link>
       </div>
     </aside>
   );

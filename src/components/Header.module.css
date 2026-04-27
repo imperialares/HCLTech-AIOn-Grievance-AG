@@ -1,11 +1,11 @@
 .header {
-  height: 72px;
+  height: 48px;
   background: var(--bg-light);
   border-bottom: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -14,14 +14,14 @@
 .leftSection {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 .hclLogo {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.4rem;
   letter-spacing: -0.5px;
 }
 .hclBlue {
@@ -31,12 +31,12 @@
   color: #011E41;
 }
 .supercharging {
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   color: var(--brand-secondary);
   font-weight: 600;
   line-height: 1.1;
   border-left: 1px solid rgba(0,0,0,0.1);
-  padding-left: 0.75rem;
+  padding-left: 0.5rem;
   letter-spacing: 0px;
 }
 .searchBar {
@@ -45,8 +45,8 @@
   background: rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-md);
-  padding: 0.65rem 1.25rem;
-  width: 380px;
+  padding: 0.4rem 1rem;
+  width: 320px;
   transition: all 0.2s;
 }
 .searchBar:focus-within {
@@ -60,7 +60,7 @@
   color: var(--text-on-light);
   width: 100%;
   outline: none;
-  font-size: 1.15rem;
+  font-size: 0.95rem;
 }
 .searchInput::placeholder {
   color: #6b7280;
@@ -68,31 +68,31 @@
 .userSection {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 .roleBadge {
   background: rgba(0, 86, 214, 0.1);
   color: var(--brand-primary);
-  padding: 0.4rem 0.9rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 20px;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 600;
   border: 1px solid rgba(0, 86, 214, 0.15);
 }
 .userInfo {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 .avatar {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--brand-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: white;
   box-shadow: var(--shadow-sm);

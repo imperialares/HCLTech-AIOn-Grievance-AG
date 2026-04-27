@@ -11,6 +11,41 @@
   flex-direction: column;
   padding: 1.5rem;
   z-index: 20;
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+.serviceContainer {
+  padding-left: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-left: 1px solid rgba(255,255,255,0.1);
+  margin-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.serviceHeader {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.subServiceContainer {
+  padding-left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+.subServiceItem {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.2;
 }
 .logo {
   font-size: 1.8rem;

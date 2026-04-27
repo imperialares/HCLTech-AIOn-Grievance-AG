@@ -65,20 +65,20 @@ export default function Header() {
         <div className={styles.roleBadge}>Enterprise SLA: P0 - P3</div>
         <div className={styles.userInfo}>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-on-light)' }}>Alex Intern</div>
-            <div style={{ fontSize: '0.9rem', color: '#6b7280' }}>System Admin</div>
+            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-on-light)' }}>Alex Intern</div>
+            <div style={{ fontSize: '0.75rem', color: '#6b7280' }}>System Admin</div>
           </div>
           <div className={styles.avatar}>AI</div>
         </div>
         <button 
           onClick={handleLogout}
           style={{
-            marginLeft: '1rem',
-            padding: '0.5rem 1rem',
+            marginLeft: '0.5rem',
+            padding: '0.3rem 0.8rem',
             background: 'var(--text-on-light)',
             color: 'white',
             borderRadius: '4px',
-            fontSize: '1rem',
+            fontSize: '0.85rem',
             fontWeight: 600,
             cursor: 'pointer',
             transition: 'background 0.2s',
